@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+    <g fill="none" fill-rule="evenodd">
+        <path d="M0 0H32V32H0z"/>
+        <path fill="#DDD" d="M9 3.707L9.707 3 22.645 15.938 9.707 28.876 9 28.169 21.23 15.938z"/>
+    </g>
+</svg>

@@ -1,0 +1,107 @@
+/* ==========================================================================
+   solchain.co.kr static clone — small additions on top of the original styles
+   (menu interaction fallback, gallery lightbox)
+   ========================================================================== */
+
+/* desktop dropdown: open on hover (original behaviour) and on .open (touch/click) */
+header .navbar-nav > li.dropdown:hover > .dropdown-menu,
+header .navbar-nav > li.dropdown.open > .dropdown-menu,
+header .navbar-nav > li.menu-has-children:hover > .dropdown-menu,
+header .navbar-nav > li.menu-has-children.open > .dropdown-menu {
+  display: block;
+}
+
+/* mobile drawer submenu (opened by site.js) */
+#mobile-nav #tpl-menu > li.open > ul.dropdown-menu {
+  display: block;
+}
+
+/* same-page anchors offset under the fixed header */
+html { scroll-padding-top: 90px; }
+
+/* ---------- gallery lightbox (replacement for CreatorLink blueimp gallery) ---------- */
+#cl-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  background: rgba(0, 0, 0, 0.92);
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+#cl-lightbox.is-open { display: flex; }
+#cl-lightbox .cl-lb-stage {
+  position: relative;
+  max-width: 92vw;
+  max-height: 88vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#cl-lightbox .cl-lb-stage img {
+  max-width: 92vw;
+  max-height: 88vh;
+  width: auto;
+  height: auto;
+  display: block;
+  background: #111;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+#cl-lightbox .cl-lb-stage iframe {
+  width: min(88vw, 1120px);
+  height: min(56.25vw, 630px);
+  max-height: 84vh;
+  border: 0;
+  background: #000;
+}
+#cl-lightbox .cl-lb-btn {
+  position: absolute;
+  z-index: 2;
+  border: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+#cl-lightbox .cl-lb-btn:hover { background: rgba(255, 255, 255, 0.28); }
+#cl-lightbox .cl-lb-close {
+  top: 18px;
+  right: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 30px;
+}
+#cl-lightbox .cl-lb-prev,
+#cl-lightbox .cl-lb-next {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 72px;
+  border-radius: 6px;
+  font-size: 42px;
+}
+#cl-lightbox .cl-lb-prev { left: 16px; }
+#cl-lightbox .cl-lb-next { right: 16px; }
+#cl-lightbox .cl-lb-counter {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  color: #ddd;
+  font-size: 13px;
+  font-family: 'Noto Sans KR', sans-serif;
+  letter-spacing: 0.04em;
+}
+#cl-lightbox .cl-lb-btn[hidden] { display: none; }
+@media (max-width: 767px) {
+  #cl-lightbox .cl-lb-prev,
+  #cl-lightbox .cl-lb-next { width: 42px; height: 60px; font-size: 34px; }
+  #cl-lightbox .cl-lb-close { top: 10px; right: 10px; }
+}

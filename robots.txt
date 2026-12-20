@@ -1,0 +1,16 @@
+User-agent: *
+Disallow: /_forgot/id
+Disallow: /_register
+Disallow: /_login
+Disallow: /member/login
+Disallow: /member/join
+Disallow: /terms
+Disallow: /notice
+Disallow: /support
+Disallow: /lang
+Disallow: /contact
+Disallow: /privacy
+Disallow: /abuse
+
+Sitemap: https://solchain.co.kr/sitemap.xml
+#DaumWebMasterTool:e8b78092c8deca57663fc4b262136b66fa735131eb9ae48a5f6da682058ea541:aI3hkwMsKi2q4t3dDEk9wA==
